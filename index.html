@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приют "Лапки Дома" - Помощь животным</title>
+
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Подключение Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Подключение Slick слайдера -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            font-size: 18px;
+            overflow-x: hidden;
+            background-color: #fff9fb;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #4a2c40;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: #ff7bac;
+            color: white;
+            border: none;
+            border-radius: 35px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 123, 172, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #ff5d9e;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 123, 172, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #8a4baf;
+            box-shadow: 0 6px 20px rgba(138, 75, 175, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: #7a3d9f;
+            box-shadow: 0 10px 25px rgba(138, 75, 175, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #ff7bac;
+            color: #ff7bac;
+            box-shadow: none;
+            padding: 14px 38px;
+        }
+
+        .btn-outline:hover {
+            background-color: #ff7bac;
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: #4a2c40;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background-color: #ff7bac;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Шапка с видео */
+        .header {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(74, 44, 64, 0.85), rgba(255, 123, 172, 0.3));
+            z-index: -1;
+        }
+
+        .header-content {
+            text-align: center;
+            width: 100%;
+            padding: 0 30px;
+        }
+
+        .header-content h1 {
+            font-size: 64px;
+            margin-bottom: 30px;
+            color: white;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content p {
+            font-size: 26px;
+            margin-bottom: 50px;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.97);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            color: #ff7bac;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 12px;
+            font-size: 36px;
+        }
+
+        .logo-text {
+            color: #4a2c40;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            margin-left: 35px;
+        }
+
+        .nav-link {
+            color: #4a2c40;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s ease;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #ff7bac;
+        }
+
+        .nav-link.active {
+            color: #ff7bac;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            background-color: #ff7bac;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 240px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            border-radius: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            padding: 15px 0;
+            border: 1px solid #f0e6ed;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 14px 30px;
+            color: #4a2c40;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-size: 16px;
+        }
+
+        .dropdown-item:hover,
+        .dropdown-item.active {
+            background-color: #fff5f9;
+            color: #ff7bac;
+            border-left: 4px solid #ff7bac;
+            padding-left: 34px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #4a2c40;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            color: #ff7bac;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100%;
+            background-color: white;
+            padding: 90px 35px 35px;
+            transition: right 0.4s ease;
+            z-index: 999;
+            overflow-y: auto;
+            box-shadow: -5px 0 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #4a2c40;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            list-style: none;
+        }
+
+        .mobile-nav-item {
+            margin-bottom: 20px;
+        }
+
+        .mobile-nav-link {
+            color: #4a2c40;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            display: block;
+            padding: 15px 0;
+            border-bottom: 2px solid #f0e6ed;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            color: #ff7bac;
+        }
+
+        .mobile-dropdown-menu {
+            list-style: none;
+            padding-left: 25px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .mobile-dropdown-menu.active {
+            display: block;
+        }
+
+        /* Секция помощи */
+        .help {
+            background-color: white;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .help-card {
+            background-color: #fff9fb;
+            border-radius: 25px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 35px rgba(255, 123, 172, 0.12);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid #ffe6f0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .help-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 45px rgba(255, 123, 172, 0.18);
+        }
+
+        .help-icon {
+            font-size: 60px;
+            color: #ff7bac;
+            margin-bottom: 35px;
+        }
+
+        .help-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #4a2c40;
+        }
+
+        .help-card p {
+            margin-bottom: 30px;
+            flex-grow: 1;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* Секция животных для приюта */
+        .pets {
+            background-color: #fff5f9;
+        }
+
+        .pets-slider {
+            margin: 0 -20px;
+        }
+
+        .pet-card {
+            background-color: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+            margin: 0 20px;
+            transition: all 0.3s ease;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .pet-img {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pet-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pet-card:hover .pet-img img {
+            transform: scale(1.07);
+        }
+
+        .pet-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff7bac;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pet-info {
+            padding: 35px;
+        }
+
+        .pet-info h4 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #4a2c40;
+        }
+
+        .pet-info p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .pet-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .pet-details span {
+            color: #888;
+        }
+
+        /* Секция форм помощи */
+        .support-forms {
+            background-color: white;
+        }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .form-card {
+            background-color: #fff9fb;
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            border: 1px solid #ffe6f0;
+            box-shadow: 0 10px 35px rgba(138, 75, 175, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .form-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 45px rgba(138, 75, 175, 0.18);
+        }
+
+        .form-icon {
+            font-size: 60px;
+            color: #8a4baf;
+            margin-bottom: 35px;
+        }
+
+        .form-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #4a2c40;
+        }
+
+        .form-card p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* Секция волонтеров */
+        .volunteers {
+            background-color: #fff5f9;
+        }
+
+        .volunteers-slider {
+            margin: 0 -20px;
+        }
+
+        .volunteer-card {
+            background-color: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+            margin: 0 20px;
+            transition: all 0.3s ease;
+        }
+
+        .volunteer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .volunteer-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .volunteer-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .volunteer-card:hover .volunteer-img img {
+            transform: scale(1.07);
+        }
+
+        .volunteer-info {
+            padding: 35px;
+        }
+
+        .volunteer-info h4 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #4a2c40;
+        }
+
+        .volunteer-info p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Секция контактов */
+        .contact-form {
+            background-color: white;
+            border-radius: 25px;
+            padding: 60px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #4a2c40;
+            font-size: 18px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid #f0e6ed;
+            border-radius: 15px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 18px;
+            transition: border-color 0.3s ease;
+            background-color: #fff9fb;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ff7bac;
+            background-color: white;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -20px;
+        }
+
+        .form-col {
+            flex: 1;
+            min-width: 280px;
+            padding: 0 20px;
+        }
+
+        .form-message {
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+            font-size: 17px;
+        }
+
+        .form-message.success {
+            background-color: #e6f7e9;
+            color: #2d5a3d;
+            border: 2px solid #c3e6cb;
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: #fde8e8;
+            color: #7c2a2a;
+            border: 2px solid #f5c6cb;
+            display: block;
+        }
+
+        /* Футер */
+        .footer {
+            background-color: #4a2c40;
+            color: #e6d6e0;
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            color: white;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .footer-logo i {
+            color: #ff7bac;
+            margin-right: 12px;
+        }
+
+        .footer-about p {
+            margin-bottom: 25px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #e6d6e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 17px;
+        }
+
+        .footer-links a:hover {
+            color: #ff7bac;
+        }
+
+        .footer-contact p {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            font-size: 17px;
+        }
+
+        .footer-contact i {
+            margin-right: 15px;
+            color: #ff7bac;
+            width: 25px;
+            font-size: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background-color: #ff7bac;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 16px;
+        }
+
+        /* Секция статистики */
+        .stats {
+            background-color: #ff7bac;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 58px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .stat-item p {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Секция о приюте */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 350px;
+        }
+
+        .about-text p {
+            font-size: 19px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 350px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Секция команды */
+        .team {
+            background-color: #fff5f9;
+        }
+
+        .team-content {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .team-member {
+            background-color: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .team-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .team-info h3 {
+            font-size: 28px;
+            color: #4a2c40;
+            margin-bottom: 10px;
+        }
+
+        .team-info p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Секция истории пристройства */
+        .stories {
+            background-color: white;
+        }
+
+        .stories-content {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .story-item {
+            background-color: #fff9fb;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .story-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-text h4 {
+            font-size: 26px;
+            color: #4a2c40;
+            margin-bottom: 10px;
+        }
+
+        .story-text p {
+            font-size: 18px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* СТИЛИ ДЛЯ СИСТЕМЫ ОБРАТНОЙ СВЯЗИ (из второго кода) */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            width: 95%;
+            max-width: 500px;
+            max-height: 95vh;
+            overflow-y: auto;
+            z-index: 2001;
+            display: none;
+            position: relative;
+        }
+
+        .popup-header {
+            background-color: #FFB6C1;
+            color: #333;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .popup-header h2 {
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .close-btn {
+            background: #a9a9a9;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #333;
+        }
+
+        .form-container {
+            padding: 25px;
+        }
+
+        .feedback-form .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .feedback-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #DB7093;
+        }
+
+        .feedback-form input,
+        .feedback-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #FFB6C1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .feedback-form input:focus,
+        .feedback-form textarea:focus {
+            border-color: #DB7093;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(219, 112, 147, 0.2);
+        }
+
+        .feedback-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .checkbox-group a {
+            color: #A9A9A9;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn-feedback {
+            background: #FFB6C1;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .submit-btn-feedback:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
+        }
+
+        .submit-btn-feedback:disabled {
+            background: #FFB6C1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status-message {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            font-weight: 500;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Кнопка открытия формы обратной связи в футере */
+        .feedback-btn-container {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        .feedback-btn {
+            background: linear-gradient(45deg, #FFC0CB, #FFB6C1);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .feedback-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.6);
+        }
+
+        /* Медиа-запросы для мобильных устройств */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 100%;
+            }
+
+            .header-content h1 {
+                font-size: 56px;
+            }
+
+            .header-content p {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-content h1 {
+                font-size: 48px;
+            }
+
+            .header-content p {
+                font-size: 22px;
+            }
+
+            .section-title h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-content h1 {
+                font-size: 42px;
+            }
+
+            .header-content p {
+                font-size: 20px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .contact-form {
+                padding: 40px 30px;
+            }
+
+            .form-col {
+                min-width: 100%;
+            }
+
+            .header-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .header-buttons .btn {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .team-member, .story-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 30px;
+            }
+
+            .story-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .popup {
+                width: 100%;
+                height: 100%;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .header-content h1 {
+                font-size: 36px;
+            }
+
+            .header-content p {
+                font-size: 18px;
+            }
+
+            .help-card, .form-card, .contact-form {
+                padding: 40px 30px;
+            }
+
+            .pet-info, .volunteer-info {
+                padding: 30px;
+            }
+
+            .stat-item h3 {
+                font-size: 48px;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .btn {
+                padding: 14px 30px;
+                font-size: 16px;
+            }
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        /* Кастомные стили для слайдера */
+        .slick-dots {
+            bottom: -50px;
+        }
+
+        .slick-dots li button:before {
+            font-size: 14px;
+            color: #ff7bac;
+        }
+
+        .slick-dots li.slick-active button:before {
+            color: #ff7bac;
+        }
+
+        /* Стили для видео контейнера */
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #4a2c40;
+            color: white;
+            font-size: 22px;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Активная секция */
+        .active-section {
+            background-color: #fff0f5;
+        }
+    </style>
+</head>
+<body>
+<!-- Навигация -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="#home" class="logo">
+            <i class="fas fa-paw"></i>
+            <span class="logo-text">Лапки Дома</span>
+        </a>
+
+        <ul class="nav-menu">
+            <li class="nav-item dropdown">
+                <a href="#about" class="nav-link dropdown-toggle">О приюте</a>
+                <div class="dropdown-menu">
+                    <a href="#about" class="dropdown-item">О нас</a>
+                    <a href="#team" class="dropdown-item">Команда</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#support" class="nav-link">Помощь приюту</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#pets" class="nav-link dropdown-toggle">Наши животные</a>
+                <div class="dropdown-menu">
+                    <a href="#pets" class="dropdown-item">Найти друга</a>
+                    <a href="#stories" class="dropdown-item">Истории пристройства</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="#volunteer" class="nav-link">Волонтерам</a>
+            </li>
+            <li class="nav-item">
+                <a href="#contact" class="nav-link">Контакты</a>
+            </li>
+        </ul>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Мобильное меню -->
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose">
+        <i class="fas fa-times"></i>
+    </button>
+    <ul class="mobile-nav">
+        <li class="mobile-nav-item">
+            <a href="#about" class="mobile-nav-link">О приюте</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="#support" class="mobile-nav-link">Помощь приюту</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="#pets" class="mobile-nav-link">Наши животные</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="#volunteer" class="mobile-nav-link">Волонтерам</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="#contact" class="mobile-nav-link">Контакты</a>
+        </li>
+    </ul>
+</div>
+
+<!-- Шапка с видео -->
+<header class="header" id="home">
+    <div class="video-background">
+        <div class="video-placeholder" id="videoPlaceholder">
+            <div>
+
+                <p style="font-size: 24px;"><br><button id="playVideoBtn" class="btn" style="margin-top: 30px;  padding: 18px 40px;">. . . . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . . . . . . .  . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . .</button></p>
+            </div>
+        </div>
+        <video id="headerVideo" loop muted playsinline>
+            <!-- Видео будет добавлено через JavaScript -->
+        </video>
+    </div>
+    <div class="video-overlay"></div>
+
+    <div class="container header-content">
+        <h1 class="fade-in">Приют "Лапки Дома"</h1>
+        <p class="fade-in">Мы даем второй шанс бездомным животным. Помогите нам спасти жизни и найти любящие дома для наших подопечных.</p>
+        <div class="header-buttons">
+            <a href="#pets" class="btn fade-in">Приютить друга</a>
+            <a href="#support" class="btn btn-secondary fade-in">Помочь приюту</a>
+            <a href="#volunteer" class="btn btn-outline fade-in">Стать волонтером</a>
+        </div>
+    </div>
+</header>
+
+<!-- Секция статистики -->
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <h3>500+</h3>
+                <p>Спасенных животных</p>
+            </div>
+            <div class="stat-item fade-in">
+                <h3>320+</h3>
+                <p>Нашли новый дом</p>
+            </div>
+            <div class="stat-item fade-in">
+                <h3>150+</h3>
+                <p>Активных волонтеров</p>
+            </div>
+            <div class="stat-item fade-in">
+                <h3>12</h3>
+                <p>Лет работы приюта</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция помощи -->
+<section id="support" class="help">
+    <div class="container">
+        <div class="section-title">
+            <h2>Как вы можете помочь</h2>
+        </div>
+
+        <div class="help-grid">
+            <div class="help-card fade-in">
+                <div class="help-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <h3>Финансовая помощь</h3>
+                <p>Пожертвования идут на корм, лечение, вакцинацию и содержание животных в приюте. Любая сумма важна для спасения жизней. Мы предоставляем полную отчетность о расходовании средств.</p>
+                <a href="#contact" class="btn">Пожертвовать</a>
+            </div>
+
+            <div class="help-card fade-in">
+                <div class="help-icon">
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+                <h3>Материальная помощь</h3>
+                <p>Корм, лекарства, поводки, ошейники, миски, лежаки, наполнители и другие необходимые вещи для животных приюта. Мы регулярно публикуем список необходимого на нашем сайте.</p>
+                <a href="#contact" class="btn">Что нужно приюту</a>
+            </div>
+
+            <div class="help-card fade-in">
+                <div class="help-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>Волонтерство</h3>
+                <p>Помощь в уходе за животными, выгуле, социализации, транспортировке, организации мероприятий и распространении информации. Волонтеры - это наша главная поддержка!</p>
+                <a href="#volunteer" class="btn">Стать волонтером</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция животных для приюта -->
+<section id="pets" class="pets">
+    <div class="container">
+        <div class="section-title">
+            <h2>Наши ищут дом</h2>
+        </div>
+
+        <div class="pets-slider">
+            <!-- Животное 1 -->
+            <div class="pet-card fade-in">
+                <div class="pet-img">
+                    <img src="мет.jpg" alt="Собака Лаки" loading="lazy">
+                    <div class="pet-status">Ищет дом</div>
+                </div>
+                <div class="pet-info">
+                    <h4>Лаки</h4>
+                    <p>Дружелюбный и активный пес, 2 года. Любит длительные прогулки и игры. Хорошо ладит с детьми.</p>
+                    <div class="pet-details">
+                        <div>Порода: <span>Метис</span></div>
+                        <div>Возраст: <span>2 года</span></div>
+                    </div>
+                    <a href="#contact" class="btn">Приютить</a>
+                </div>
+            </div>
+
+            <!-- Животное 2 -->
+            <div class="pet-card fade-in">
+                <div class="pet-img">
+                    <img src="бар.jpg" alt="Кот Барсик" loading="lazy">
+                    <div class="pet-status">Ищет дом</div>
+                </div>
+                <div class="pet-info">
+                    <h4>Барсик</h4>
+                    <p>Спокойный и ласковый кот, 3 года. Любит спать на коленях и наблюдать за птицами из окна.</p>
+                    <div class="pet-details">
+                        <div>Порода: <span>Домашний</span></div>
+                        <div>Возраст: <span>3 года</span></div>
+                    </div>
+                    <a href="#contact" class="btn">Приютить</a>
+                </div>
+            </div>
+
+            <!-- Животное 3 -->
+            <div class="pet-card fade-in">
+                <div class="pet-img">
+                    <img src="овча.jpg" alt="Собака Рекс" loading="lazy">
+                    <div class="pet-status">Ищет дом</div>
+                </div>
+                <div class="pet-info">
+                    <h4>Рекс</h4>
+                    <p>Умный и преданный пес, 4 года. Отлично поддается дрессировке, знает много команд.</p>
+                    <div class="pet-details">
+                        <div>Порода: <span>Немецкая овчарка</span></div>
+                        <div>Возраст: <span>4 года</span></div>
+                    </div>
+                    <a href="#contact" class="btn">Приютить</a>
+                </div>
+            </div>
+
+            <!-- Животное 4 -->
+            <div class="pet-card fade-in">
+                <div class="pet-img">
+                    <img src="муся.jpg" alt="Кошка Муся" loading="lazy">
+                    <div class="pet-status">Ищет дом</div>
+                </div>
+                <div class="pet-info">
+                    <h4>Муся</h4>
+                    <p>Нежная и ласковая кошечка, 1.5 года. Очень игривая, любит мячики и перышки.</p>
+                    <div class="pet-details">
+                        <div>Порода: <span>Метис</span></div>
+                        <div>Возраст: <span>1.5 года</span></div>
+                    </div>
+                    <a href="#contact" class="btn">Приютить</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция о приюте -->
+<section id="about" class="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>О нашем приюте</h2>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <p>Приют "Лапки Дома" был основан в 2011 году группой энтузиастов, которые не могли оставаться равнодушными к проблеме бездомных животных в нашем городе. За 12 лет работы мы спасли более 500 животных, нашли любящие дома для 320 из них.</p>
+                <p>Наш приют - это не просто место временного содержания животных. Мы создаем для них комфортные условия, обеспечиваем качественное питание, ветеринарное обслуживание и самое главное - дарим заботу и внимание.</p>
+                <p>Мы работаем по принципу "ответственного пристройства" - тщательно проверяем будущих хозяев, консультируем по вопросам ухода за животными и продолжаем поддерживать связь с новыми семьями наших питомцев.</p>
+                <a href="#contact" class="btn">Связаться с нами</a>
+            </div>
+            <div class="about-image">
+                <img src="до.jpg" alt="Наш приют">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция команды -->
+<section id="team" class="team">
+    <div class="container">
+        <div class="section-title">
+            <h2>Наша команда</h2>
+        </div>
+
+        <div class="team-content">
+            <div class="team-member fade-in">
+                <div class="team-img">
+                    <img src="2.jpg" alt="Полина Попова">
+                </div>
+                <div class="team-info">
+                    <h3>Полина Попова</h3>
+                    <p>Основатель и директор приюта. Ветеринар с 15-летним стажем. Полина посвятила свою жизнь помощи животным и создала приют, который стал домом для сотен спасенных питомцев.</p>
+                </div>
+            </div>
+
+            <div class="team-member fade-in">
+                <div class="team-img">
+                    <img src="1.jpg" alt="Анастасия Болобан">
+                </div>
+                <div class="team-info">
+                    <h3>Анастасия Болобан</h3>
+                    <p>Главный ветеринар приюта. Опытный специалист с 10-летним стажем работы. Настя отвечает за здоровье всех животных приюта, проводит осмотры, лечение и вакцинацию.</p>
+                </div>
+            </div>
+
+            <div class="team-member fade-in">
+                <div class="team-img">
+                    <img src="3.jpg" alt="Алеся Руденко">
+                </div>
+                <div class="team-info">
+                    <h3>Алеся Руденко</h3>
+                    <p>Координатор волонтеров. Алеся организует работу 150+ волонтеров приюта, проводит обучение новых помощников и координирует все волонтерские активности.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция историй пристройства -->
+<section id="stories" class="stories">
+    <div class="container">
+        <div class="section-title">
+            <h2>Истории пристройства</h2>
+        </div>
+
+        <div class="stories-content">
+            <div class="story-item fade-in">
+                <div class="story-header">
+                    <div class="story-img">
+                        <img src="бим.jpg" alt="Собака Бим">
+                    </div>
+                    <div class="story-text">
+                        <h4>Бим обрел семью</h4>
+                        <p>Семья Васильевых</p>
+                    </div>
+                </div>
+                <p>"Бим попал в наш приют в очень плохом состоянии - худой, испуганный, с травмой лапы. После лечения и реабилитации он превратился в веселого и активного пса. Сейчас Бим живет в замечательной семье с двумя детьми, которые его обожают. Он стал настоящим членом семьи и лучшим другом для детей!"</p>
+            </div>
+
+            <div class="story-item fade-in">
+                <div class="story-header">
+                    <div class="story-img">
+                        <img src="мус.jpg" alt="Кошка Муся">
+                    </div>
+                    <div class="story-text">
+                        <h4>Муся нашла дом</h4>
+                        <p>Ольга Сергеевна, пенсионерка</p>
+                    </div>
+                </div>
+                <p>"Муся была брошена предыдущими хозяевами, когда они переехали. В приюте она была очень пугливой и недоверчивой. После нескольких месяцев работы с волонтерами Муся стала более открытой. Сейчас она живет у замечательной пенсионерки Ольги Сергеевны, которая подарила ей любовь и заботу. Муся скрашивает ее одиночество и приносит в дом радость!"</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Секция волонтеров -->
+<section id="volunteer" class="volunteers">
+    <div class="container">
+        <div class="section-title">
+            <h2>Наши волонтеры</h2>
+        </div>
+
+        <div class="volunteers-slider">
+            <div class="volunteer-card fade-in">
+                <div class="volunteer-img">
+                    <img src="5.jpg" alt="Екатерина Волонтер">
+                </div>
+                <div class="volunteer-info">
+                    <h4>Екатерина</h4>
+                    <p>Волонтер с 2018 года. Помогает с выгулом собак, организацией мероприятий и распространением информации о приюте. "Видеть, как животные находят новые семьи - это самое большое счастье!"</p>
+                </div>
+            </div>
+
+            <div class="volunteer-card fade-in">
+                <div class="volunteer-img">
+                    <img src="6.jpg" alt="Дмитрий Волонтер">
+                </div>
+                <div class="volunteer-info">
+                    <h4>Дмитрий</h4>
+                    <p>Волонтер с 2020 года. Специализируется на социализации собак с трудным характером. "Каждое животное заслуживает шанса на счастливую жизнь, и я рад помогать им найти свой путь."</p>
+                </div>
+            </div>
+
+            <div class="volunteer-card fade-in">
+                <div class="volunteer-img">
+                    <img src="4.jpg" alt="Алина Волонтер">
+                </div>
+                <div class="volunteer-info">
+                    <h4>Алина</h4>
+                    <p>Волонтер с 2019 года. Занимается фотографией животных для сайта и социальных сетей. "Хорошие фотографии помогают животным быстрее найти дом. Я стараюсь показать их характер в каждом снимке."</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 70px;">
+            <a href="#contact" class="btn btn-secondary" style="font-size: 20px; padding: 18px 45px;">Стать волонтером</a>
+        </div>
+    </div>
+</section>
+
+<!-- Секция контактов -->
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Свяжитесь с нами</h2>
+        </div>
+
+        <div class="contact-form fade-in">
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Ваше имя</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Телефон</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" class="form-label">Сообщение</label>
+                    <textarea id="message" name="message" class="form-control" rows="6" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason" class="form-label">Цель обращения</label>
+                    <select id="reason" name="reason" class="form-control" required>
+                        <option value="">Выберите цель обращения</option>
+                        <option value="adopt">Хочу приютить животное</option>
+                        <option value="volunteer">Хочу стать волонтером</option>
+                        <option value="donate">Хочу помочь материально</option>
+                        <option value="help">Хочу помочь вещами/кормом</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+
+                <div class="form-message" id="contactFormMessage"></div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="btn" style="font-size: 20px; padding: 18px 50px;" id="contactSubmitBtn">Отправить сообщение</button>
+                </div>
+            </form>
+
+            <!-- Кнопка для открытия формы обратной связи -->
+            <div class="feedback-btn-container">
+                <p style="margin-bottom: 20px; font-size: 18px;">Или оставьте отзыв о нашей работе:</p>
+                <button class="feedback-btn" id="openFeedbackFormBtn">Оставить отзыв</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Футер -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="#" class="footer-logo">
+                    <i class="fas fa-paw"></i>
+                    Лапки Дома
+                </a>
+                <p>Приют для бездомных животных "Лапки Дома" работает с 2011 года. Мы спасаем, лечим и находим новые дома для животных, оказавшихся в беде.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links-container">
+                <h4 class="footer-title">Разделы сайта</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">О приюте</a></li>
+                    <li><a href="#pets">Наши животные</a></li>
+                    <li><a href="#support">Помощь приюту</a></li>
+                    <li><a href="#volunteer">Волонтерам</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4 class="footer-title">Контакты</h4>
+                <p><i class="fas fa-map-marker-alt"></i> г. Краснодар, ул. Добрых Сердец, 15</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@paws-home.ru</p>
+                <p><i class="fas fa-clock"></i> Ежедневно с 9:00 до 19:00</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Приют "Лапки Дома". Все права защищены.</p>
+            <p>Сайт создан с любовью к животным</p>
+        </div>
+    </div>
+</footer>
+
+<!-- СИСТЕМА ОБРАТНОЙ СВЯЗИ (из второго кода) -->
+<div class="overlay" id="overlay">
+    <div class="popup" id="popup">
+        <div class="popup-header">
+            <h2>Форма обратной связи</h2>
+            <button class="close-btn" id="closeBtn">&times;</button>
+        </div>
+        <div class="form-container">
+            <form id="feedbackForm" class="feedback-form">
+                <div class="form-group">
+                    <label for="fullName">ФИО *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="emailFeedback" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel"
+                           id="phoneFeedback"
+                           name="phone"
+                           placeholder="+79094514393"
+                           required>
+                    <small style="color: #666; font-size: 12px;">Введите номер в любом формате</small>
+                </div>
+                <div class="form-group">
+                    <label for="organization">Организация</label>
+                    <input type="text" id="organization" name="organization">
+                </div>
+                <div class="form-group">
+                    <label for="messageFeedback">Сообщение *</label>
+                    <textarea id="messageFeedback" name="message" required></textarea>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required>
+                    <label for="privacyPolicy">Я согласен с <a href="#" target="_blank">политикой обработки персональных данных</a> *</label>
+                </div>
+                <button type="submit" class="submit-btn-feedback" id="submitBtnFeedback">Отправить</button>
+            </form>
+            <div class="status-message" id="statusMessageFeedback"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Подключение jQuery и Slick слайдера -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+
+<script>
+    // Инициализация слайдеров
+    $(document).ready(function(){
+        $('.pets-slider').slick({
+            dots: true,
+            infinite: true,
+            speed: 500,
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 3000,
+            responsive: [
+                {
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 2,
+                        slidesToScroll: 1
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        });
+
+        $('.volunteers-slider').slick({
+            dots: true,
+            infinite: true,
+            speed: 500,
+            slidesToShow: 2,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 3500,
+            responsive: [
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 1
+                    }
+                }
+            ]
+        });
+    });
+
+    // Навигация для мобильных устройств
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+        document.getElementById('mobileMenu').classList.add('active');
+    });
+
+    document.getElementById('mobileMenuClose').addEventListener('click', function() {
+        document.getElementById('mobileMenu').classList.remove('active');
+    });
+
+    // Закрытие мобильного меню при клике на ссылку
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.remove('active');
+        });
+    });
+
+    // Изменение навигации при прокрутке
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Подсветка активного раздела
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollY >= (sectionTop - 300)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Видео в шапке
+    const videoPlaceholder = document.getElementById('videoPlaceholder');
+    const headerVideo = document.getElementById('headerVideo');
+    const playVideoBtn = document.getElementById('playVideoBtn');
+
+    // Используем демо-видео животных
+    headerVideo.innerHTML = '<source src="https://assets.mixkit.co/videos/preview/mixkit-group-of-puppies-running-on-the-grass-4472-large.mp4" type="video/mp4">';
+
+    playVideoBtn.addEventListener('click', function() {
+        videoPlaceholder.style.display = 'none';
+        headerVideo.style.display = 'block';
+        headerVideo.play();
+    });
+
+    // Плавный скролл для всех ссылок с якорями
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Анимация появления элементов при скролле
+    function checkScroll() {
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        fadeElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+
+            if (elementTop < window.innerHeight - elementVisible) {
+                element.style.opacity = "1";
+                element.style.transform = "translateY(0)";
+            }
+        });
+    }
+
+    window.addEventListener('scroll', checkScroll);
+    // Запускаем при загрузке страницы
+    checkScroll();
+
+    // ============================================
+    // СИСТЕМА ОБРАТНОЙ СВЯЗИ
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+        // Элементы DOM для формы обратной связи
+        const openFormBtn = document.getElementById('openFeedbackFormBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const overlay = document.getElementById('overlay');
+        const popup = document.getElementById('popup');
+        const feedbackForm = document.getElementById('feedbackForm');
+        const statusMessage = document.getElementById('statusMessageFeedback');
+        const submitBtn = document.getElementById('submitBtnFeedback');
+
+        // URL для отправки формы - тот же, что используется везде
+        const FORM_SUBMIT_URL = 'https://formcarry.com/s/10_lVmadCFv';
+
+        // Переменная для отслеживания состояния формы
+        let isFormOpen = false;
+
+        // Открытие формы обратной связи
+        if (openFormBtn) {
+            openFormBtn.addEventListener('click', openFeedbackForm);
+        }
+
+        // Закрытие формы обратной связи
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeFeedbackForm);
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', function(e) {
+                // Закрываем только если кликнули именно на оверлей, а не на попап
+                if (e.target === overlay) {
+                    closeFeedbackForm();
+                }
+            });
+        }
+
+        // Обработка нажатия кнопки "Назад" в браузере
+        window.addEventListener('popstate', function(event) {
+            if (isFormOpen) {
+                closeFeedbackForm();
+            }
+        });
+
+        // Предотвращаем закрытие при клике внутри формы
+        if (popup) {
+            popup.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+
+        // Отправка формы обратной связи
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', submitFeedbackForm);
+        }
+
+        function openFeedbackForm() {
+            // Показываем попап и оверлей
+            overlay.style.display = 'flex';
+            popup.style.display = 'block';
+            isFormOpen = true;
+
+            // Добавляем запись в историю браузера
+            history.pushState({ formOpen: true }, '', '#feedback-form');
+
+            // Фокусируемся на первом поле
+            setTimeout(() => {
+                document.getElementById('fullName').focus();
+            }, 100);
+        }
+
+        function closeFeedbackForm() {
+            // Скрываем попап и оверлей
+            overlay.style.display = 'none';
+            popup.style.display = 'none';
+            isFormOpen = false;
+
+            // Возвращаемся к предыдущему состоянию URL
+            if (window.location.hash === '#feedback-form') {
+                history.back();
+            }
+        }
+
+        function showFeedbackMessage(text, isSuccess) {
+            if (!statusMessage) return;
+
+            statusMessage.textContent = text;
+            statusMessage.className = isSuccess ? 'status-message success' : 'status-message error';
+            statusMessage.style.display = 'block';
+
+            // Прокручиваем к сообщению
+            statusMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Скрываем сообщение через 5 секунд
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        async function submitFeedbackForm(e) {
+            e.preventDefault();
+
+            console.log('=== НАЧАЛО ОТПРАВКИ ФОРМЫ ОБРАТНОЙ СВЯЗИ ===');
+
+            // Проверяем валидность формы
+            if (!feedbackForm.checkValidity()) {
+                console.log('Форма невалидна, показываем ошибки');
+                feedbackForm.reportValidity();
+                return;
+            }
+
+            // Блокируем кнопку отправки
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+
+            try {
+                // Собираем данные формы
+                const formData = new FormData(feedbackForm);
+
+                // Добавляем метку, чтобы отличать от формы контактов
+                formData.append('form_type', 'feedback_form');
+
+                // Логируем данные формы
+                console.log('Данные формы обратной связи для отправки:');
+                for (let [key, value] of formData.entries()) {
+                    console.log(`- ${key}: ${value}`);
+                }
+
+                console.log('Отправка на Formcarry...', FORM_SUBMIT_URL);
+
+                // Отправка на Formcarry
+                const response = await fetch(FORM_SUBMIT_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                console.log('Статус ответа:', response.status, response.statusText);
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('Успешный ответ от Formcarry:', result);
+                    showFeedbackMessage('Сообщение успешно отправлено! Спасибо за ваше обращение.', true);
+                    feedbackForm.reset();
+                    setTimeout(closeFeedbackForm, 2000);
+                } else {
+                    // Если ответ не OK, пробуем прочитать текст ошибки
+                    let errorText = '';
+                    try {
+                        errorText = await response.text();
+                    } catch (e) {
+                        errorText = 'Не удалось прочитать ответ сервера';
+                    }
+                    console.error('Ошибка сервера:', response.status, errorText);
+                    throw new Error(`Ошибка сервера: ${response.status} - ${errorText}`);
+                }
+
+            } catch (error) {
+                console.error('Ошибка при отправке формы обратной связи:', error);
+
+                // Более информативное сообщение об ошибке
+                let errorMessage = 'Произошла ошибка при отправке формы. ';
+
+                if (error.message.includes('Failed to fetch')) {
+                    errorMessage += 'Проблема с подключением к интернету или сервер недоступен.';
+                } else if (error.message.includes('404')) {
+                    errorMessage += 'URL формы не найден. Проверьте правильность Formcarry URL.';
+                } else if (error.message.includes('429')) {
+                    errorMessage += 'Слишком много запросов. Попробуйте позже.';
+                } else {
+                    errorMessage += error.message;
+                }
+
+                showFeedbackMessage(errorMessage, false);
+            } finally {
+                // Разблокируем кнопку отправки
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить';
+                console.log('=== ЗАВЕРШЕНИЕ ОТПРАВКИ ФОРМЫ ОБРАТНОЙ СВЯЗИ ===');
+            }
+        }
+
+        // ============================================
+        // ОБРАБОТКА ФОРМЫ "СВЯЖИТЕСЬ С НАМИ"
+        // ============================================
+        const contactForm = document.getElementById('contactForm');
+        const contactFormMessage = document.getElementById('contactFormMessage');
+        const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                console.log('=== НАЧАЛО ОТПРАВКИ ФОРМЫ "СВЯЖИТЕСЬ С НАМИ" ===');
+
+                // Проверяем валидность формы
+                if (!contactForm.checkValidity()) {
+                    console.log('Форма невалидна, показываем ошибки');
+                    contactForm.reportValidity();
+                    return;
+                }
+
+                // Блокируем кнопку отправки
+                if (contactSubmitBtn) {
+                    contactSubmitBtn.disabled = true;
+                    contactSubmitBtn.textContent = 'Отправка...';
+                }
+
+                try {
+                    // Собираем данные формы
+                    const formData = new FormData(contactForm);
+
+                    // Добавляем метку, чтобы отличать от формы обратной связи
+                    formData.append('form_type', 'contact_form');
+
+                    // Логируем данные формы
+                    console.log('Данные формы "Свяжитесь с нами" для отправки:');
+                    for (let [key, value] of formData.entries()) {
+                        console.log(`- ${key}: ${value}`);
+                    }
+
+                    console.log('Отправка на Formcarry...', FORM_SUBMIT_URL);
+
+                    // Отправка на Formcarry (тот же URL, что и для формы обратной связи)
+                    const response = await fetch(FORM_SUBMIT_URL, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    console.log('Статус ответа:', response.status, response.statusText);
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        console.log('Успешный ответ от Formcarry:', result);
+
+                        // Показываем сообщение об успехе
+                        contactFormMessage.textContent = 'Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.';
+                        contactFormMessage.className = 'form-message success';
+                        contactFormMessage.style.display = 'block';
+
+                        // Очищаем форму
+                        contactForm.reset();
+
+                        // Скрываем сообщение через 5 секунд
+                        setTimeout(() => {
+                            contactFormMessage.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        // Если ответ не OK, пробуем прочитать текст ошибки
+                        let errorText = '';
+                        try {
+                            errorText = await response.text();
+                        } catch (e) {
+                            errorText = 'Не удалось прочитать ответ сервера';
+                        }
+                        console.error('Ошибка сервера:', response.status, errorText);
+                        throw new Error(`Ошибка сервера: ${response.status} - ${errorText}`);
+                    }
+
+                } catch (error) {
+                    console.error('Ошибка при отправке формы "Свяжитесь с нами":', error);
+
+                    // Более информативное сообщение об ошибке
+                    let errorMessage = 'Произошла ошибка при отправке формы. ';
+
+                    if (error.message.includes('Failed to fetch')) {
+                        errorMessage += 'Проблема с подключением к интернету или сервер недоступен.';
+                    } else if (error.message.includes('404')) {
+                        errorMessage += 'URL формы не найден. Проверьте правильность Formcarry URL.';
+                    } else if (error.message.includes('429')) {
+                        errorMessage += 'Слишком много запросов. Попробуйте позже.';
+                    } else {
+                        errorMessage += error.message;
+                    }
+
+                    // Показываем сообщение об ошибке
+                    contactFormMessage.textContent = errorMessage;
+                    contactFormMessage.className = 'form-message error';
+                    contactFormMessage.style.display = 'block';
+
+                    // Скрываем сообщение через 5 секунд
+                    setTimeout(() => {
+                        contactFormMessage.style.display = 'none';
+                    }, 5000);
+                } finally {
+                    // Разблокируем кнопку отправки
+                    if (contactSubmitBtn) {
+                        contactSubmitBtn.disabled = false;
+                        contactSubmitBtn.textContent = 'Отправить сообщение';
+                    }
+                    console.log('=== ЗАВЕРШЕНИЕ ОТПРАВКИ ФОРМЫ "СВЯЖИТЕСЬ С НАМИ" ===');
+                }
+            });
+        }
+
+        // Закрытие по ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && isFormOpen) {
+                closeFeedbackForm();
+            }
+        });
+    });
+</script>
+</body>
+</html>
