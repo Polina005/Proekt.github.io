@@ -971,207 +971,6 @@
             font-style: italic;
         }
 
-        /* СТИЛИ ДЛЯ СИСТЕМЫ ОБРАТНОЙ СВЯЗИ (из второго кода) */
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            display: none;
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .popup {
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-            width: 95%;
-            max-width: 500px;
-            max-height: 95vh;
-            overflow-y: auto;
-            z-index: 2001;
-            display: none;
-            position: relative;
-        }
-
-        .popup-header {
-            background-color: #FFB6C1;
-            color: #333;
-            padding: 20px;
-            border-radius: 12px 12px 0 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .popup-header h2 {
-            font-size: 22px;
-            font-weight: 500;
-        }
-
-        .close-btn {
-            background: #a9a9a9;
-            border: none;
-            color: white;
-            font-size: 24px;
-            cursor: pointer;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: background 0.3s;
-        }
-
-        .close-btn:hover {
-            background: #333;
-        }
-
-        .form-container {
-            padding: 25px;
-        }
-
-        .feedback-form .form-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .feedback-form label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #DB7093;
-        }
-
-        .feedback-form input,
-        .feedback-form textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #FFB6C1;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s;
-            font-family: 'Nunito', sans-serif;
-        }
-
-        .feedback-form input:focus,
-        .feedback-form textarea:focus {
-            border-color: #DB7093;
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(219, 112, 147, 0.2);
-        }
-
-        .feedback-form textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 25px;
-        }
-
-        .checkbox-group input {
-            width: auto;
-            margin-right: 12px;
-            margin-top: 4px;
-        }
-
-        .checkbox-group label {
-            font-weight: normal;
-            font-size: 15px;
-            line-height: 1.5;
-        }
-
-        .checkbox-group a {
-            color: #A9A9A9;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .checkbox-group a:hover {
-            text-decoration: underline;
-        }
-
-        .submit-btn-feedback {
-            background: #FFB6C1;
-            color: white;
-            border: none;
-            padding: 15px;
-            font-size: 18px;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.3s;
-            font-weight: 500;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .submit-btn-feedback:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
-        }
-
-        .submit-btn-feedback:disabled {
-            background: #FFB6C1;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .status-message {
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 8px;
-            text-align: center;
-            display: none;
-            font-weight: 500;
-        }
-
-        .success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-
-        .error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-
-        /* Кнопка открытия формы обратной связи в футере */
-        .feedback-btn-container {
-            text-align: center;
-            margin-top: 30px;
-            padding: 20px;
-        }
-
-        .feedback-btn {
-            background: linear-gradient(45deg, #FFC0CB, #FFB6C1);
-            color: white;
-            border: none;
-            padding: 16px 32px;
-            font-size: 18px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
-            font-weight: 500;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .feedback-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.6);
-        }
-
         /* Медиа-запросы для мобильных устройств */
         @media (max-width: 1200px) {
             .container {
@@ -1415,14 +1214,11 @@
 <!-- Шапка с видео -->
 <header class="header" id="home">
     <div class="video-background">
-        <div class="video-placeholder" id="videoPlaceholder">
-            <div>
-
-                <p style="font-size: 24px;"><br><button id="playVideoBtn" class="btn" style="margin-top: 30px;  padding: 18px 40px;">. . . . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . . . . . . .  . . . . . . . . . . . .  . . . . . . . . . . . . . . . . . . . .</button></p>
-            </div>
-        </div>
-        <video id="headerVideo" loop muted playsinline>
-            <!-- Видео будет добавлено через JavaScript -->
+        <!-- ВАШЕ ВИДЕО ЗДЕСЬ -->
+        <video autoplay muted loop playsinline class="header-video">
+            <source src="vid.mp4" type="video/mp4">
+            <source src="vid.webm" type="video/webm">
+            Ваш браузер не поддерживает видео.
         </video>
     </div>
     <div class="video-overlay"></div>
@@ -1775,12 +1571,6 @@
                     <button type="submit" class="btn" style="font-size: 20px; padding: 18px 50px;" id="contactSubmitBtn">Отправить сообщение</button>
                 </div>
             </form>
-
-            <!-- Кнопка для открытия формы обратной связи -->
-            <div class="feedback-btn-container">
-                <p style="margin-bottom: 20px; font-size: 18px;">Или оставьте отзыв о нашей работе:</p>
-                <button class="feedback-btn" id="openFeedbackFormBtn">Оставить отзыв</button>
-            </div>
         </div>
     </div>
 </section>
@@ -1829,51 +1619,6 @@
         </div>
     </div>
 </footer>
-
-<!-- СИСТЕМА ОБРАТНОЙ СВЯЗИ (из второго кода) -->
-<div class="overlay" id="overlay">
-    <div class="popup" id="popup">
-        <div class="popup-header">
-            <h2>Форма обратной связи</h2>
-            <button class="close-btn" id="closeBtn">&times;</button>
-        </div>
-        <div class="form-container">
-            <form id="feedbackForm" class="feedback-form">
-                <div class="form-group">
-                    <label for="fullName">ФИО *</label>
-                    <input type="text" id="fullName" name="fullName" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email *</label>
-                    <input type="email" id="emailFeedback" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">Телефон *</label>
-                    <input type="tel"
-                           id="phoneFeedback"
-                           name="phone"
-                           placeholder="+79094514393"
-                           required>
-                    <small style="color: #666; font-size: 12px;">Введите номер в любом формате</small>
-                </div>
-                <div class="form-group">
-                    <label for="organization">Организация</label>
-                    <input type="text" id="organization" name="organization">
-                </div>
-                <div class="form-group">
-                    <label for="messageFeedback">Сообщение *</label>
-                    <textarea id="messageFeedback" name="message" required></textarea>
-                </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required>
-                    <label for="privacyPolicy">Я согласен с <a href="#" target="_blank">политикой обработки персональных данных</a> *</label>
-                </div>
-                <button type="submit" class="submit-btn-feedback" id="submitBtnFeedback">Отправить</button>
-            </form>
-            <div class="status-message" id="statusMessageFeedback"></div>
-        </div>
-    </div>
-</div>
 
 <!-- Подключение jQuery и Slick слайдера -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -1974,20 +1719,6 @@
         });
     });
 
-    // Видео в шапке
-    const videoPlaceholder = document.getElementById('videoPlaceholder');
-    const headerVideo = document.getElementById('headerVideo');
-    const playVideoBtn = document.getElementById('playVideoBtn');
-
-    // Используем демо-видео животных
-    headerVideo.innerHTML = '<source src="https://assets.mixkit.co/videos/preview/mixkit-group-of-puppies-running-on-the-grass-4472-large.mp4" type="video/mp4">';
-
-    playVideoBtn.addEventListener('click', function() {
-        videoPlaceholder.style.display = 'none';
-        headerVideo.style.display = 'block';
-        headerVideo.play();
-    });
-
     // Плавный скролл для всех ссылок с якорями
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -2026,196 +1757,15 @@
     checkScroll();
 
     // ============================================
-    // СИСТЕМА ОБРАТНОЙ СВЯЗИ
+    // ОБРАБОТКА ФОРМЫ "СВЯЖИТЕСЬ С НАМИ"
     // ============================================
     document.addEventListener('DOMContentLoaded', function() {
-        // Элементы DOM для формы обратной связи
-        const openFormBtn = document.getElementById('openFeedbackFormBtn');
-        const closeBtn = document.getElementById('closeBtn');
-        const overlay = document.getElementById('overlay');
-        const popup = document.getElementById('popup');
-        const feedbackForm = document.getElementById('feedbackForm');
-        const statusMessage = document.getElementById('statusMessageFeedback');
-        const submitBtn = document.getElementById('submitBtnFeedback');
-
-        // URL для отправки формы - тот же, что используется везде
-        const FORM_SUBMIT_URL = 'https://formcarry.com/s/10_lVmadCFv';
-
-        // Переменная для отслеживания состояния формы
-        let isFormOpen = false;
-
-        // Открытие формы обратной связи
-        if (openFormBtn) {
-            openFormBtn.addEventListener('click', openFeedbackForm);
-        }
-
-        // Закрытие формы обратной связи
-        if (closeBtn) {
-            closeBtn.addEventListener('click', closeFeedbackForm);
-        }
-
-        if (overlay) {
-            overlay.addEventListener('click', function(e) {
-                // Закрываем только если кликнули именно на оверлей, а не на попап
-                if (e.target === overlay) {
-                    closeFeedbackForm();
-                }
-            });
-        }
-
-        // Обработка нажатия кнопки "Назад" в браузере
-        window.addEventListener('popstate', function(event) {
-            if (isFormOpen) {
-                closeFeedbackForm();
-            }
-        });
-
-        // Предотвращаем закрытие при клике внутри формы
-        if (popup) {
-            popup.addEventListener('click', function(e) {
-                e.stopPropagation();
-            });
-        }
-
-        // Отправка формы обратной связи
-        if (feedbackForm) {
-            feedbackForm.addEventListener('submit', submitFeedbackForm);
-        }
-
-        function openFeedbackForm() {
-            // Показываем попап и оверлей
-            overlay.style.display = 'flex';
-            popup.style.display = 'block';
-            isFormOpen = true;
-
-            // Добавляем запись в историю браузера
-            history.pushState({ formOpen: true }, '', '#feedback-form');
-
-            // Фокусируемся на первом поле
-            setTimeout(() => {
-                document.getElementById('fullName').focus();
-            }, 100);
-        }
-
-        function closeFeedbackForm() {
-            // Скрываем попап и оверлей
-            overlay.style.display = 'none';
-            popup.style.display = 'none';
-            isFormOpen = false;
-
-            // Возвращаемся к предыдущему состоянию URL
-            if (window.location.hash === '#feedback-form') {
-                history.back();
-            }
-        }
-
-        function showFeedbackMessage(text, isSuccess) {
-            if (!statusMessage) return;
-
-            statusMessage.textContent = text;
-            statusMessage.className = isSuccess ? 'status-message success' : 'status-message error';
-            statusMessage.style.display = 'block';
-
-            // Прокручиваем к сообщению
-            statusMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-            // Скрываем сообщение через 5 секунд
-            setTimeout(() => {
-                statusMessage.style.display = 'none';
-            }, 5000);
-        }
-
-        async function submitFeedbackForm(e) {
-            e.preventDefault();
-
-            console.log('=== НАЧАЛО ОТПРАВКИ ФОРМЫ ОБРАТНОЙ СВЯЗИ ===');
-
-            // Проверяем валидность формы
-            if (!feedbackForm.checkValidity()) {
-                console.log('Форма невалидна, показываем ошибки');
-                feedbackForm.reportValidity();
-                return;
-            }
-
-            // Блокируем кнопку отправки
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Отправка...';
-
-            try {
-                // Собираем данные формы
-                const formData = new FormData(feedbackForm);
-
-                // Добавляем метку, чтобы отличать от формы контактов
-                formData.append('form_type', 'feedback_form');
-
-                // Логируем данные формы
-                console.log('Данные формы обратной связи для отправки:');
-                for (let [key, value] of formData.entries()) {
-                    console.log(`- ${key}: ${value}`);
-                }
-
-                console.log('Отправка на Formcarry...', FORM_SUBMIT_URL);
-
-                // Отправка на Formcarry
-                const response = await fetch(FORM_SUBMIT_URL, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                console.log('Статус ответа:', response.status, response.statusText);
-
-                if (response.ok) {
-                    const result = await response.json();
-                    console.log('Успешный ответ от Formcarry:', result);
-                    showFeedbackMessage('Сообщение успешно отправлено! Спасибо за ваше обращение.', true);
-                    feedbackForm.reset();
-                    setTimeout(closeFeedbackForm, 2000);
-                } else {
-                    // Если ответ не OK, пробуем прочитать текст ошибки
-                    let errorText = '';
-                    try {
-                        errorText = await response.text();
-                    } catch (e) {
-                        errorText = 'Не удалось прочитать ответ сервера';
-                    }
-                    console.error('Ошибка сервера:', response.status, errorText);
-                    throw new Error(`Ошибка сервера: ${response.status} - ${errorText}`);
-                }
-
-            } catch (error) {
-                console.error('Ошибка при отправке формы обратной связи:', error);
-
-                // Более информативное сообщение об ошибке
-                let errorMessage = 'Произошла ошибка при отправке формы. ';
-
-                if (error.message.includes('Failed to fetch')) {
-                    errorMessage += 'Проблема с подключением к интернету или сервер недоступен.';
-                } else if (error.message.includes('404')) {
-                    errorMessage += 'URL формы не найден. Проверьте правильность Formcarry URL.';
-                } else if (error.message.includes('429')) {
-                    errorMessage += 'Слишком много запросов. Попробуйте позже.';
-                } else {
-                    errorMessage += error.message;
-                }
-
-                showFeedbackMessage(errorMessage, false);
-            } finally {
-                // Разблокируем кнопку отправки
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Отправить';
-                console.log('=== ЗАВЕРШЕНИЕ ОТПРАВКИ ФОРМЫ ОБРАТНОЙ СВЯЗИ ===');
-            }
-        }
-
-        // ============================================
-        // ОБРАБОТКА ФОРМЫ "СВЯЖИТЕСЬ С НАМИ"
-        // ============================================
         const contactForm = document.getElementById('contactForm');
         const contactFormMessage = document.getElementById('contactFormMessage');
         const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+
+
+        const FORM_SUBMIT_URL = 'https://formcarry.com/s/10_lVmadCFv'; // ЗАМЕНИТЕ НА ВАШ URL
 
         if (contactForm) {
             contactForm.addEventListener('submit', async function(e) {
@@ -2240,18 +1790,25 @@
                     // Собираем данные формы
                     const formData = new FormData(contactForm);
 
-                    // Добавляем метку, чтобы отличать от формы обратной связи
-                    formData.append('form_type', 'contact_form');
+                    // Можно также собрать данные в JSON
+                    const formObject = {};
+                    formData.forEach((value, key) => {
+                        formObject[key] = value;
+                    });
 
-                    // Логируем данные формы
-                    console.log('Данные формы "Свяжитесь с нами" для отправки:');
-                    for (let [key, value] of formData.entries()) {
-                        console.log(`- ${key}: ${value}`);
-                    }
+                    console.log('Данные формы для отправки:', formObject);
 
-                    console.log('Отправка на Formcarry...', FORM_SUBMIT_URL);
+                    // ВАЖНО: Замените FORM_SUBMIT_URL на ваш реальный URL для отправки форм
+                    console.log('Отправка на URL:', FORM_SUBMIT_URL);
 
-                    // Отправка на Formcarry (тот же URL, что и для формы обратной связи)
+                    // ВАРИАНТ 1: Отправка через Formspree (бесплатный сервис)
+                    // Зарегистрируйтесь на https://formspree.io и получите свой URL
+
+                    // ВАРИАНТ 2: Отправка на Google Forms через Google Apps Script
+                    // Создайте Google Form и скрипт для обработки
+
+                    // ВАРИАНТ 3: Отправка на ваш PHP-скрипт
+                    // Пример отправки через fetch:
                     const response = await fetch(FORM_SUBMIT_URL, {
                         method: 'POST',
                         body: formData,
@@ -2263,11 +1820,8 @@
                     console.log('Статус ответа:', response.status, response.statusText);
 
                     if (response.ok) {
-                        const result = await response.json();
-                        console.log('Успешный ответ от Formcarry:', result);
-
                         // Показываем сообщение об успехе
-                        contactFormMessage.textContent = 'Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.';
+                        contactFormMessage.textContent = '✅ Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.';
                         contactFormMessage.className = 'form-message success';
                         contactFormMessage.style.display = 'block';
 
@@ -2279,35 +1833,22 @@
                             contactFormMessage.style.display = 'none';
                         }, 5000);
                     } else {
-                        // Если ответ не OK, пробуем прочитать текст ошибки
-                        let errorText = '';
-                        try {
-                            errorText = await response.text();
-                        } catch (e) {
-                            errorText = 'Не удалось прочитать ответ сервера';
-                        }
-                        console.error('Ошибка сервера:', response.status, errorText);
-                        throw new Error(`Ошибка сервера: ${response.status} - ${errorText}`);
+                        throw new Error(`Ошибка сервера: ${response.status}`);
                     }
 
                 } catch (error) {
-                    console.error('Ошибка при отправке формы "Свяжитесь с нами":', error);
+                    console.error('Ошибка при отправке формы:', error);
 
-                    // Более информативное сообщение об ошибке
-                    let errorMessage = 'Произошла ошибка при отправке формы. ';
-
-                    if (error.message.includes('Failed to fetch')) {
-                        errorMessage += 'Проблема с подключением к интернету или сервер недоступен.';
-                    } else if (error.message.includes('404')) {
-                        errorMessage += 'URL формы не найден. Проверьте правильность Formcarry URL.';
-                    } else if (error.message.includes('429')) {
-                        errorMessage += 'Слишком много запросов. Попробуйте позже.';
-                    } else {
-                        errorMessage += error.message;
-                    }
+                    // Тестовый режим - показываем данные формы в консоли
+                    console.log('=== ДАННЫЕ ФОРМЫ (для тестирования) ===');
+                    const formData = new FormData(contactForm);
+                    formData.forEach((value, key) => {
+                        console.log(`${key}: ${value}`);
+                    });
+                    console.log('=== КОНЕЦ ДАННЫХ ФОРМЫ ===');
 
                     // Показываем сообщение об ошибке
-                    contactFormMessage.textContent = errorMessage;
+                    contactFormMessage.textContent = '⚠️ Включен тестовый режим. Данные формы выведены в консоль (F12). Для реальной отправки замените FORM_SUBMIT_URL на ваш URL.';
                     contactFormMessage.className = 'form-message error';
                     contactFormMessage.style.display = 'block';
 
@@ -2321,17 +1862,18 @@
                         contactSubmitBtn.disabled = false;
                         contactSubmitBtn.textContent = 'Отправить сообщение';
                     }
-                    console.log('=== ЗАВЕРШЕНИЕ ОТПРАВКИ ФОРМЫ "СВЯЖИТЕСЬ С НАМИ" ===');
+                    console.log('=== ЗАВЕРШЕНИЕ ОТПРАВКИ ФОРМЫ ===');
                 }
             });
         }
 
-        // Закрытие по ESC
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && isFormOpen) {
-                closeFeedbackForm();
-            }
-        });
+        // Автозапуск видео
+        const video = document.querySelector('.header-video');
+        if (video) {
+            video.play().catch(error => {
+                console.log('Автозапуск видео заблокирован браузером:', error);
+            });
+        }
     });
 </script>
 </body>
